@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruby Browser</title>
+<meta name="description" content="Ruby Browser: a free, private browser for Windows 10 and 11. One file, nothing to install.">
+<meta name="theme-color" content="#120206">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 5h14l7 8-14 15L2 13z' fill='%23c41e3a' stroke='%23d4af37' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M2 13h28M9 5l3 8 4 15 4-15 3-8' fill='none' stroke='%23d4af37' stroke-width='1.1'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;--bg:#120206;--deep:#120206;--panel:#21070f;--line:#4b1826;--ruby:#c41e3a;--hot:#ff5a76;--gold:#d9b648;--text:#fff1f4;--dim:#cfabb4;
+  --display:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --side:clamp(20px,5.5vw,88px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;scrollbar-color:#6b1c30 #120206}
+body{background:var(--bg);color:var(--text);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;text-wrap:balance;letter-spacing:-.012em}
+h1{font-size:clamp(42px,6.1vw,96px)}
+h2{font-size:clamp(34px,4.6vw,68px)}
+h3{font-size:22px;line-height:1.2;letter-spacing:0}
+p{text-wrap:pretty}
+.dim{color:var(--dim)}
+
+/* ---- top bar ---- */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:14px var(--side);transition:background .3s}
+nav.on{background:var(--bg)}
+nav .name{font:600 20px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+nav .name svg{width:26px;height:26px}
+nav a.l{text-decoration:none;font-size:15px;color:var(--dim);padding:8px 0}
+nav a.l:hover{color:var(--text)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;background:var(--ruby);color:#fff;text-decoration:none;font-weight:600;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);transition:background .2s}
+.btn:hover{background:#e02a4a}
+.btn:active{background:#a5162f}
+.btn:focus-visible{outline:none;background:#fff1f4;color:#7a0f24}
+nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
+.more{font-weight:600;text-underline-offset:5px;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.more:hover{color:var(--gold)}
+
+/* ---- opening: without scripts or with reduced motion this is a plain page ---- */
+.stage{position:relative;background:var(--deep);overflow:clip}
+#c{position:absolute;inset:0 0 auto;width:100%;height:100svh;display:block}
+.copy{position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px var(--side) 48px;pointer-events:none}
+.copy>*{pointer-events:auto;max-width:min(47vw,760px)}
+.copy .lead{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--dim);max-width:min(40vw,520px);margin:24px 0 34px}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.ver{font-size:15px;color:var(--dim);margin-top:26px}
+.open{position:relative;padding:40px var(--side) 90px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.win{width:min(1120px,100%,calc((100svh - 230px)*1.6618));flex:none;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #5a1d2d,0 40px 90px #000a}
+.win img{width:100%;height:auto}
+.cap{position:relative;z-index:1;text-align:center;max-width:820px}
+.cap h2{font-size:clamp(26px,2.7vw,40px);margin-bottom:8px}
+
+.move .track{height:380vh}
+.move .stage{position:sticky;top:0;height:100svh}
+.move #c{height:100%;z-index:2;touch-action:pan-y}
+.move .copy{position:absolute;inset:0;min-height:0}
+.move .open{position:absolute;inset:0;padding:76px var(--side) 26px;justify-content:center}
+.move .cap{opacity:0}
+.hint{display:none}
+.move .hint{display:block;position:absolute;left:74.5%;bottom:44px;transform:translateX(-50%);font-size:15px;color:var(--dim);max-width:none;pointer-events:none}
+
+/* ---- sections ---- */
+section{padding:clamp(84px,11vw,168px) var(--side)}
+.intro{max-width:760px}
+.intro p{font-size:clamp(18px,1.5vw,21px);color:var(--dim);margin-top:20px;max-width:58ch}
+
+.browser{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,104px);align-items:center;padding-right:0;overflow:clip}
+.browser .shot{border-radius:10px 0 0 10px;overflow:hidden;box-shadow:0 0 0 1px #5a1d2d,0 40px 90px #0008;width:max(100%,860px)}
+dl.facts{margin-top:40px;border-top:1px solid var(--line)}
+dl.facts div{padding:20px 0;border-bottom:1px solid var(--line)}
+dl.facts dt{font:600 21px/1.25 var(--display)}
+dl.facts dd{margin:6px 0 0;color:var(--dim);max-width:52ch}
+
+#download{padding-top:0}
+.get{background:#5e0d20;padding:clamp(28px,4.6vw,72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 28px,100% calc(100% - 28px),calc(100% - 28px) 100%,28px 100%,0 calc(100% - 28px),0 28px)}
+.get .pick{font-size:20px;max-width:36ch;margin-top:16px}
+.get ul{list-style:none;padding:0;color:#f3cfd7;display:grid;gap:6px;margin-top:22px}.get li{padding-left:28px;position:relative}
+.get li::before{content:"";position:absolute;left:4px;top:7px;width:7px;height:12px;border:solid var(--gold);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.go{display:grid;gap:10px;justify-items:stretch;text-align:center}
+.go .btn{min-height:92px;font-size:clamp(20px,1.9vw,27px);gap:14px;background:#fff1f4;color:#7a0f24;margin-bottom:6px}
+.go .btn svg{width:30px;height:30px;flex:none}
+.go .btn:hover{background:#fff}.go .btn:focus-visible{background:var(--gold);color:#2a0610}
+.go small{font-size:15px;color:#f3cfd7}.go small a{color:#fff;text-underline-offset:3px}
+.btn.big{min-height:62px;font-size:19px;padding-inline:34px}
+.other{margin-top:28px;border:1px solid var(--gold);padding:14px 18px;max-width:70ch}
+#how{margin-top:72px;outline:none}
+.then{font-size:clamp(26px,2.6vw,38px)}
+.steps{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,40px)}
+.steps h4{font:600 24px/1.2 var(--display);margin-top:20px}
+.steps p{color:var(--dim);margin-top:8px;max-width:38ch}
+.steps p b{color:var(--text);overflow-wrap:anywhere}
+.pic{height:190px;background:#2d0a15;display:flex;align-items:center;justify-content:center;gap:16px;padding:18px;font-size:15px;line-height:1.3}
+.folder{display:flex;align-items:center;gap:14px;background:#fff1f4;color:#2a0610;padding:14px 18px;border-radius:8px;min-width:0}
+.folder svg{flex:none;width:44px;height:44px}
+.folder b{display:block;overflow-wrap:anywhere}.folder em{font-style:normal;color:#6d3a47}
+.app{display:grid;justify-items:center;gap:8px;text-align:center}.app svg{width:66px;height:66px}
+.arrow{width:64px;flex:0 1 64px}
+.desk{width:112px;height:78px;border:3px solid #cfabb4;border-radius:6px;display:grid;place-items:center;color:var(--dim)}
+.blue{background:#0a5ea8;color:#fff;padding:16px 18px;width:min(270px,100%);display:grid;gap:10px;justify-items:start}
+.blue b{font-size:17px}.blue span{border:2px solid #fff;padding:4px 14px;justify-self:end}
+.qa{margin-top:64px;border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px}
+summary:hover{color:var(--gold)}
+details p{margin-top:10px;color:var(--dim);max-width:68ch}
+code{display:block;font:14px/1.5 Consolas,ui-monospace,monospace;color:var(--text);overflow-wrap:anywhere;margin:4px 0 14px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,100px);align-items:center;border-top:1px solid var(--line)}
+#wire{width:100%;max-width:400px;aspect-ratio:1;justify-self:center}
+.about p{font-size:clamp(18px,1.5vw,21px);color:var(--dim);margin-top:18px;max-width:54ch}
+footer{padding:28px var(--side) 44px;color:var(--dim);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid var(--line)}
+footer span:first-child{margin-right:auto}
+
+@media(max-width:900px){
+  nav a.l{display:none}
+  .copy{justify-content:flex-end;padding-bottom:34px}
+  .copy>*{max-width:100%}.copy .lead{max-width:44ch;margin:16px 0 24px}
+  .ver{margin-top:18px}.move .hint{display:none}
+  .browser{grid-template-columns:1fr}
+  .browser .txt{padding-right:var(--side)}
+  .steps,.get,.about{grid-template-columns:minmax(0,1fr)}
+  #wire{max-width:260px;justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="name" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14l7 8-14 15L2 13z" fill="#c41e3a" stroke="#d9b648" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#d9b648" stroke-width="1.1"/></svg>Ruby Browser</a>
+  <a class="l" href="#browser">What it does</a><a class="l" href="#how">How to start</a><a class="l" href="#about">About</a>
+  <a class="btn" href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser.exe" data-get>Download</a>
+</nav>
+
+<main id="top">
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="copy" id="copy">
+      <h1>A private browser, cut like a ruby</h1>
+      <p class="lead">Ruby Browser is free, blocks trackers and keeps your history on your own PC. One file for Windows 10 and 11, with nothing to install.</p>
+      <div class="act"><a class="btn big" href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser.exe" data-get>Download Ruby Browser</a><a class="more" href="#how">How to start it</a></div>
+      <p class="ver">Version 3.1.0, 22 December 2026</p>
+      <p class="hint">Drag the ruby to spin it</p>
+    </div>
+    <div class="open" id="open">
+      <div class="win" id="win"><img src="assets/browser.jpg" width="1248" height="751" alt="Ruby Browser showing its start page: a clock, a search box and tiles for favourite sites, with tabs on a rail at the left."></div>
+      <div class="cap" id="cap"><h2>This is how Ruby Browser really opens</h2><p class="dim">Click to skip it, or switch it off in settings.</p></div>
+    </div>
+  </div>
+</div>
+
+<section class="browser" id="browser">
+  <div class="txt">
+    <h2>A browser that keeps to itself</h2>
+    <dl class="facts">
+      <div><dt>Tabs on a rail at the side</dt><dd>Pages get the full height of your screen, and your tabs stay readable.</dd></div>
+      <div><dt>History you can actually search</dt><dd>Find any page again by name, see what you visit most, and clear the last hour, today or everything.</dd></div>
+      <div><dt>Ruby VPN, one switch</dt><dd>Turn it on and pick a country. It runs through Tor, so it is slower than a normal VPN, and it covers Ruby Browser only.</dd></div>
+      <div><dt>Private windows and a tracker blocker</dt><dd>Private windows leave nothing behind on your PC. Tor tabs are there too, once you have the Tor Browser installed.</dd></div>
+    </dl>
+  </div>
+  <div class="shot"><img src="assets/history.jpg" width="1248" height="751" loading="lazy" alt="Ruby Browser with the history panel open, showing example pages grouped by day and a search box."></div>
+</section>
+
+<section id="download">
+  <div class="get">
+    <div><h2>Get Ruby Browser</h2><p class="pick">Click once to download it, then double-click the file. That is all.</p>
+      <ul><li>Free, with no account</li><li>Nothing to install</li><li>Windows 10 and 11</li></ul></div>
+    <div class="go"><a class="btn" href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser.exe" data-get><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Ruby Browser</a>
+      <small>137 MB, version 3.1.0</small><small>Your browser stopped the download? <a href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser-Windows.zip" data-get="zip">Get it as a zip</a></small></div>
+  </div>
+  <p class="other" id="other" hidden></p>
+
+  <div id="how" tabindex="-1">
+    <h3 class="then" id="then" aria-live="polite">After you click download</h3>
+    <ol class="steps">
+      <li><div class="pic" aria-hidden="true"><div class="folder"><svg viewBox="0 0 32 32"><path d="M9 5h14l7 8-14 15L2 13z" fill="#c41e3a" stroke="#d9b648" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#d9b648" stroke-width="1"/></svg><span><b class="fn">RubyBrowser</b><em>Downloads folder</em></span></div></div>
+        <h4>1. Double-click the file</h4><p>It is called <b class="fn">RubyBrowser</b> and it is in your Downloads folder.<span id="zipnote" hidden> Open the zip first; the program is inside.</span></p></li>
+      <li><div class="pic" aria-hidden="true"><div class="blue"><b>Windows protected your PC</b><u>More info</u><span>Run anyway</span></div></div>
+        <h4>2. If a blue box appears</h4><p>Click <b>More info</b>, then <b>Run anyway</b>. Windows only asks the first time.</p></li>
+      <li><div class="pic" aria-hidden="true"><div class="app"><svg viewBox="0 0 32 32"><path d="M9 5h14l7 8-14 15L2 13z" fill="#c41e3a" stroke="#d9b648" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#d9b648" stroke-width="1"/></svg><b>RubyBrowser</b></div><svg class="arrow" viewBox="0 0 90 30"><path d="M2 15h78M68 4l13 11-13 11" fill="none" stroke="#d9b648" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="desk">Desktop</div></div>
+        <h4>3. Keep it close</h4><p>Drag the file to your desktop, so you can open Ruby from there next time.</p></li>
+    </ol>
+  </div>
+
+  <div class="qa">
+    <details><summary>Why does Windows show a blue box?</summary><p>Windows shows it for new programs without a paid company certificate, and Ruby does not have one yet. You can check that your file is the real one with the codes below.</p></details>
+    <details><summary>My browser says the file is not commonly downloaded</summary><p>That is the same kind of warning. In Edge or Chrome, open the download list, point at the file and choose <b>Keep</b>. If it is still blocked, use the zip link under the download button.</p></details>
+    <details><summary>How do I get a new version?</summary><p>New versions appear on this page. Download the new one, then choose it under Update in Ruby. Your settings stay, and the old version is kept in case you want to go back.</p></details>
+    <details><summary>How do I remove Ruby?</summary><p>Delete the program. Your settings are in %AppData%\RubyClient, so delete that folder too if you want everything gone.</p></details>
+    <details><summary>Is there a version for Mac, Linux or phones?</summary><p>Not yet. Ruby runs on Windows 10 and 11. A Linux version is being made.</p></details>
+    <details><summary>Check that your file is real (SHA-256)</summary><p>RubyBrowser.exe</p><code>194C8BE305458F5F48F4BD3B38115B367A2A2E0BE93DF7DE54D06792173E371E</code></details>
+  </div>
+</section>
+<section class="about" id="about">
+  <canvas id="wire" aria-hidden="true"></canvas>
+  <div><h2>The idea behind Ruby</h2><p>Your browser should feel like one well-made thing, look good, and respect your privacy.</p></div>
+</section>
+</main>
+<footer><span>Ruby Browser</span><span>Version 3.1.0</span></footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still)document.documentElement.classList.add('move');
+
+// ---- helpers ----
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k,sm=x=>x*x*(3-2*x);
+const out=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+
+// ---- the stone: the same 57 facet brilliant cut the browser draws when it starts ----
+const D=5,EXT=1.5,P=[],pol=(r,i,y)=>P.push([r*Math.cos(i*Math.PI/8),y,r*Math.sin(i*Math.PI/8)])-1,Tb=[],Sr=[],Gd=[],Pv=[];
+for(let k=0;k<8;k++){Tb.push(pol(.54,2*k,.52));Sr.push(pol(.8,2*k+1,.295));Pv.push(pol(.3,2*k+1,-.925))}
+for(let j=0;j<16;j++)Gd.push(pol(1,j,0));
+const Cu=P.push([0,-1.28,0])-1,faces=[Tb.slice()];
+for(let k=0;k<8;k++){const n=(k+1)%8,p=(k+7)%8,a=Gd[2*k],b=Gd[2*k+1],c=Gd[(2*k+2)%16];
+  faces.push([Tb[k],Tb[n],Sr[k]],[Tb[k],Sr[p],a,Sr[k]],[Sr[k],a,b],[Sr[k],b,c],[Pv[k],a,b],[Pv[k],b,c],[Cu,Pv[p],a,Pv[k]])}
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const planes=faces.map(f=>{let n=cross(sub(P[f[1]],P[f[0]]),sub(P[f[2]],P[f[0]]));const l=Math.hypot(...n);n=n.map(v=>v/l);let d=dot(n,P[f[0]]);if(d<0){n=n.map(v=>-v);d=-d}return[...n,d]});
+const edges=new Map();faces.forEach((f,i)=>f.forEach((a,j)=>{const b=f[(j+1)%f.length],k=a<b?a+'_'+b:b+'_'+a;edges.has(k)?edges.get(k).f.push(i):edges.set(k,{a:P[a][1]<=P[b][1]?a:b,b:P[a][1]<=P[b][1]?b:a,f:[i]})}));
+function rot(yaw,tilt){const c=Math.cos(yaw),s=Math.sin(yaw),k=Math.cos(tilt),q=Math.sin(tilt);return[[c,0,s],[q*s,k,-q*c],[-k*s,q,k*c]]}
+
+// ---- light traced through the crystal on the graphics card ----
+const GMAX=880,gc=document.createElement('canvas');gc.width=gc.height=GMAX;
+let gl=gc.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});const U={},N=planes.length;
+if(gl)try{
+  const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform vec4 pl[${N}];uniform mat3 M;uniform float cut,sweep,flash;
+  float box(vec3 d,vec3 c,float a,float b){return smoothstep(b,a,acos(clamp(dot(d,normalize(c)),-1.,1.)));}
+  vec3 env(vec3 o){vec3 d=M*o;
+    vec3 c=mix(vec3(.05,.012,.02),vec3(.34,.13,.16),smoothstep(-.7,1.,d.y));
+    c+=vec3(1.,.93,.9)*2.6*box(d,vec3(-.55,.95,.5),.26,.42);
+    c+=vec3(1.,.8,.76)*1.5*box(d,vec3(.95,.35,.35),.16,.34);
+    c+=vec3(1.,.72,.42)*1.5*box(d,vec3(-1.,-.1,.15),.12,.3);
+    c+=vec3(1.,.55,.6)*1.1*box(d,vec3(.35,-.75,-.75),.25,.6);
+    c+=vec3(1.,.86,.84)*1.4*box(d,vec3(.15,.45,-1.),.18,.4);
+    c+=vec3(1.,.95,.92)*3.2*box(d,vec3(sweep,.35,.8),.08,.24);
+    return c;}
+  void main(){
+    vec3 ro=vec3(0.,0.,${D}.)*M,rd=normalize(vec3(v*${EXT},-${D}.))*M;
+    float tn=-1e3,tf=1e3;vec3 n=vec3(0.);
+    for(int i=0;i<${N};i++){float dn=dot(pl[i].xyz,rd),t=(pl[i].w-dot(pl[i].xyz,ro))/dn;if(dn<0.){if(t>tn){tn=t;n=pl[i].xyz;}}else tf=min(tf,t);}
+    if(tn>tf)discard;
+    vec3 p=ro+rd*tn;if(p.y>cut)discard;
+    float c0=clamp(-dot(rd,n),0.,1.),fr=.076+.924*pow(1.-c0,5.);
+    vec3 col=env(reflect(rd,n))*fr*vec3(.75,.5,.54),thr=vec3(1.-fr);
+    vec3 d=refract(rd,n,1./1.76);
+    for(int b=0;b<6;b++){
+      float t=1e3;vec3 m=vec3(0.);
+      for(int i=0;i<${N};i++){float dn=dot(pl[i].xyz,d);if(dn>1e-4){float q=(pl[i].w-dot(pl[i].xyz,p))/dn;if(q<t){t=q;m=pl[i].xyz;}}}
+      t=max(t,0.);p+=d*t;thr*=exp(-t*vec3(.03,1.5,.95));
+      vec3 o=refract(d,-m,1.76);
+      if(dot(o,o)>.01){float f=.076+.924*pow(1.-clamp(dot(o,m),0.,1.),5.);col+=env(o)*thr*(1.-f);thr*=f;}
+      d=reflect(d,m);
+    }
+    col+=thr*vec3(.8,.05,.13)+vec3(.05,.002,.01);
+    col*=1.9+flash;
+    col=1.-exp(-col*1.25);col=pow(col,vec3(.8));
+    float e=smoothstep(.09,0.,cut-(ro+rd*tn).y)*step(cut,.6);col+=vec3(1.,.78,.4)*e;
+    gl_FragColor=vec4(col,1.);}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const la=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+  ['pl','M','cut','sweep','flash'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));gl.uniform4fv(U.pl,new Float32Array(planes.flat()));
+}catch(e){console.warn('Ruby drawn as wire only:',e.message);gl=null}
+let sharp=640;   // most pixels across the stone; drops by itself on slower graphics cards
+
+// gold wire ruby; "a" is how far the drawing has come, "done" how much the inner lines have faded
+function wires(g,R,x,y,s,a,done,rimOnly,lw){
+  const Q=P.map(p=>{const w=R.map(m=>dot(m,p)),k=D/(D-w[2]);return[x+w[0]*k*s,y-w[1]*k*s]}),eye=[0,1,2].map(c=>R[2][c]*D),front=planes.map(p=>dot(p,eye)-p[3]>0);
+  g.lineCap='round';g.strokeStyle='#d9b648';
+  edges.forEach(e=>{
+    const s0=mix(0,.6,(P[e.a][1]+1.28)/1.8),k=out(seg(a,s0,s0+.32));if(k<=0)return;
+    const near=front[e.f[0]]||front[e.f[1]],rim=front[e.f[0]]!==front[e.f[1]],al=near?mix(.95,rim?.75:.2,done):mix(.28,0,done);if(al<=0||(rimOnly&&!rim))return;
+    const p=Q[e.a],q=Q[e.b],zx=mix(p[0],q[0],k),zy=mix(p[1],q[1],k);
+    g.globalAlpha=al;g.lineWidth=(near?1.4:.8)*lw;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(zx,zy);g.stroke();
+    if(k<1&&near){const h=10*lw;g.globalAlpha=1-k;g.drawImage(spark,zx-h,zy-h,2*h,2*h)}
+  });g.globalAlpha=1;
+}
+const spark=document.createElement('canvas');spark.width=spark.height=48;{const s=spark.getContext('2d'),r=s.createRadialGradient(24,24,0,24,24,24);r.addColorStop(0,'rgba(255,240,195,1)');r.addColorStop(.3,'rgba(233,195,96,.55)');r.addColorStop(1,'rgba(212,175,55,0)');s.fillStyle=r;s.fillRect(0,0,48,48)}
+
+// ---- opening scene ----
+const cv=$('c'),g=cv.getContext('2d'),stage=$('stage'),track=$('track'),copy=$('copy'),win=$('win'),cap=$('cap'),open_=$('open');
+let W=1,H=1,dpr=1,K=1,wide=true,home={},mid={},logo={},O=[0,0],shards=[];
+const rays=[[-.543,-.82],[0,-1],[.543,-.82],[1,-.27],[.62,.8],[0,1],[-.62,.8],[-1,-.27]].map(([a,b])=>{const m=Math.hypot(a,b);return[a/m,b/m]});
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,dust=Array.from({length:44},()=>[(rnd()-.5)*1.5,(rnd()-.5)*1.5,rnd()*1500-600,rnd()]);
+function size(){
+  W=cv.clientWidth;H=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,1.75);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);wide=innerWidth>900;K=Math.max(W,H)/1264;
+  home=wide?{x:W*.745,y:H*.45,s:Math.min(W*.165,H*.29)}:{x:W*.5,y:H*.235,s:Math.min(W*.3,H*.135)};
+  mid={x:W/2,y:H*.44,s:Math.min(W*.24,H*.22)};O=[mid.x,mid.y+mid.s*.22];
+  let l=0,t=0,e=win;while(e&&e!==stage){l+=e.offsetLeft;t+=e.offsetTop;e=e.offsetParent}
+  const q=win.offsetWidth/1248;logo={x:l+24*q,y:t+24.6*q,s:9.6*q};
+  const m=24,hit=r=>{const a=r[0]>0?(W+m-O[0])/r[0]:r[0]<0?(-m-O[0])/r[0]:1e9,b=r[1]>0?(H+m-O[1])/r[1]:r[1]<0?(-m-O[1])/r[1]:1e9,k=Math.min(a,b);return[O[0]+r[0]*k,O[1]+r[1]*k]};
+  const ang=p=>Math.atan2(p[1]-O[1],p[0]-O[0]),wrap=x=>(x+Math.PI*4)%(Math.PI*2),corners=[[-m,-m],[W+m,-m],[W+m,H+m],[-m,H+m]];
+  shards=rays.map((r,i)=>{const a=hit(r),b=hit(rays[(i+1)%8]),a0=ang(a),span=wrap(ang(b)-a0),c4=corners.filter(c=>{const w=wrap(ang(c)-a0);return w>0&&w<span}).sort((u,v)=>wrap(ang(u)-a0)-wrap(ang(v)-a0)),p=[O,a,...c4,b];
+    const c=[0,1].map(j=>p.reduce((s,q)=>s+q[j],0)/p.length),dx=c[0]-O[0],dy=c[1]-O[1],n=Math.hypot(dx,dy);return{p,c,u:[dx/n,dy/n],i}});
+}
+function back(x,y){const r=g.createRadialGradient(x,y,0,x,y,760*K);r.addColorStop(0,'#3a0a18');r.addColorStop(.5,'#1e040c');r.addColorStop(1,'#120206');return r}
+function shard(o,p,bg){
+  const k=seg(p,.25+(o.i%4)*.03,.66+(o.i%4)*.03);if(k>=1)return;
+  const FOC=1100*K,TH=46*K,e=k*k*(1.6-.6*k),th=-e*1.75*(o.i%2?1:.86),roll=e*(o.i%2?.5:-.5),d=e*640*K,lift=e*230*K,ax=[-o.u[1],o.u[0]];
+  const tr=(p,z)=>{let x=p[0]-o.c[0],y=p[1]-o.c[1];const cr=Math.cos(roll),sr=Math.sin(roll);[x,y]=[x*cr-y*sr,x*sr+y*cr];
+    const a=x*o.u[0]+y*o.u[1],b=x*ax[0]+y*ax[1],c=Math.cos(th),s=Math.sin(th),a2=a*c-z*s,z2=a*s+z*c,wx=o.c[0]+o.u[0]*(a2+d)+ax[0]*b,wy=o.c[1]+o.u[1]*(a2+d)+ax[1]*b,q=FOC/Math.max(160*K,FOC-lift-z2);
+    return[W/2+(wx-W/2)*q,H/2+(wy-H/2)*q]};
+  const A=o.p.map(p=>tr(p,0)),B=o.p.map(p=>tr(p,-TH)),area=q=>q.reduce((s,p,i)=>{const n=q[(i+1)%q.length];return s+p[0]*n[1]-n[0]*p[1]},0),path=q=>{g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()};
+  const fade=1-seg(k,.74,1),up=area(A)>0,l=Math.sin(Math.min(1,k*1.3)*Math.PI)*.55*(.6+.4*Math.cos(Math.atan2(o.u[1],o.u[0])+2.2))*(up?1:.5);
+  g.globalAlpha=fade;
+  if(k>0){path(up?B:A);g.fillStyle='#1a030a';g.fill();
+    A.forEach((p,i)=>{const j=(i+1)%A.length,q=[p,B[i],B[j],A[j]];if(area(q)<=0)return;path(q);const r=g.createLinearGradient(p[0],p[1],A[j][0],A[j][1]);r.addColorStop(0,'#e2546f');r.addColorStop(.5,'#8d1530');r.addColorStop(1,'#c62c4c');g.fillStyle=r;g.fill();g.strokeStyle='rgba(240,210,122,.6)';g.lineWidth=.8;g.stroke()})}
+  const q=up?A:B;path(q);g.fillStyle=bg;g.fill();
+  if(k>0){const z=q[Math.min(2,q.length-1)],r=g.createLinearGradient(q[0][0],q[0][1],z[0],z[1]);r.addColorStop(0,`rgb(${58+l*90},${10+l*14},${24+l*24})`);r.addColorStop(1,`rgb(${20+l*46},${4+l*7},${11+l*14})`);g.globalAlpha=fade*Math.min(1,k*8);g.fillStyle=r;g.fill()}
+  g.globalAlpha=fade;g.strokeStyle='rgba(217,182,72,.8)';g.lineWidth=1.3;g.stroke();g.globalAlpha=1;
+}
+function star(x,y,r,a){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.fillStyle='#fff6dc';g.beginPath();for(let i=0;i<8;i++){const q=i*Math.PI/4,d=i%2?r*.09:r;g.lineTo(Math.cos(q)*d,Math.sin(q)*d)}g.closePath();g.fill();g.restore()}
+
+let a=still?3:0,time=0,yaw=.4,spin=0,lean=0,mx=0,my=0,drag=null;
+function draw(p){
+  g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);
+  const m=io(seg(p,0,.16)),f=io(seg(p,.32,.74)),press=Math.sin(seg(p,.13,.26)*Math.PI)*.07,near=Math.sin(seg(p,.27,.6)*Math.PI)*.3;
+  const bx=mix(home.x,mid.x,m),by=mix(home.y,mid.y,m)+(still?0:Math.sin(time*.9)*5*(1-m)),bs=mix(home.s,mid.s,m)*mix(.88,1,out(seg(a,0,1.5)));
+  const x=mix(bx,logo.x,f),y=mix(by,logo.y,f)-Math.sin(f*Math.PI)*30,s=mix(bs*(1-press+near),logo.s,f),bg=back(bx,by+20);
+  if(p<.25){g.fillStyle=bg;g.fillRect(0,0,W,H);const c=out(seg(p,.15,.25));
+    if(c>0)rays.forEach(r=>{const l=c*Math.hypot(W,H),bx=O[0]+r[0]*l,by=O[1]+r[1]*l;g.strokeStyle='#5c0c1f';g.lineWidth=3;g.beginPath();g.moveTo(O[0]+1.5,O[1]+1.5);g.lineTo(bx+1.5,by+1.5);g.stroke();g.strokeStyle='#e6c65a';g.lineWidth=1.3;g.beginPath();g.moveTo(O[0],O[1]);g.lineTo(bx,by);g.stroke()});
+  }else shards.forEach(o=>shard(o,p,bg));
+  const glow=(.3*seg(a,0,.6)+.7*seg(a,.75,1.5))*(1-seg(p,.24,.42));
+  if(glow>0){const R=bs*3.7,q=g.createRadialGradient(bx,by+20,0,bx,by+20,R);for(let i=0;i<=8;i++)q.addColorStop(i/8,`rgba(225,30,70,${.4*glow*Math.pow(1-i/8,2.6)})`);g.fillStyle=q;g.fillRect(bx-R,by-R,2*R,2*R+40)}
+  const da=seg(a,.3,1)*(1-seg(p,.28,.5));
+  if(da>0){const FOC=1100,push=io(seg(p,.18,.55))*700,sw=time*.04;dust.forEach(([u,v,z,r])=>{const X0=u*W,c=Math.cos(sw),n=Math.sin(sw),X=X0*c-z*n,Z=X0*n+z*c+push-300;if(FOC-Z<120)return;const q=FOC/(FOC-Z),R=mix(2,5,r)*q*1.5;
+    g.globalAlpha=da*cl(.2+q*.35)*(.5+.5*Math.sin(time*1.4+r*30));g.drawImage(spark,W/2+X*q-R,H/2+v*H*q-R,2*R,2*R)});g.globalAlpha=1}
+  const ga=1-seg(p,.75,.8);
+  if(ga>0){
+    const R=rot(yaw+m*1.4+f*2.4,mix(.36+lean+my*.16,0,f)),cut=mix(-1.32,.62,sm(seg(a,.72,1.4)));
+    if(gl&&cut>-1.3){
+      const px=Math.round(cl(2*EXT*s*dpr*1.15,48,sharp));gl.viewport(0,0,px,px);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniformMatrix3fv(U.M,false,new Float32Array([0,1,2].flatMap(c=>[0,1,2].map(q=>R[q][c]))));
+      gl.uniform1f(U.cut,cut);gl.uniform1f(U.sweep,still?.4:mix(-3,3,seg(time%7,1.3,2.9)));gl.uniform1f(U.flash,.9*Math.sin(seg(p,.14,.3)*Math.PI));gl.drawArrays(gl.TRIANGLES,0,3);
+      g.globalAlpha=ga;g.imageSmoothingQuality='high';g.drawImage(gc,0,GMAX-px,px,px,x-EXT*s,y-EXT*s,2*EXT*s,2*EXT*s);g.globalAlpha=1;
+    }
+    if(ga===1)wires(g,R,x,y,s,a,gl?seg(a,.9,1.5):0,f>.75,Math.max(.8,Math.min(1.5,s/150)));
+  }
+  star(logo.x+logo.s*.6,logo.y-logo.s*.4,logo.s*1.9,Math.sin(seg(p,.73,.86)*Math.PI));
+  if(!still){
+    const c=1-seg(p,.02,.11);copy.style.opacity=c;copy.style.visibility=c>0?'visible':'hidden';copy.style.transform=`translateY(${-40*(1-c)}px)`;
+    win.style.transform=`scale(${mix(.88,1,out(seg(p,.25,.66)))})`;open_.style.filter=p<.7?`brightness(${mix(.35,1,seg(p,.25,.6))})`:'none';
+    cap.style.opacity=seg(p,.74,.84);cv.style.pointerEvents=p>.08?'none':'auto';
+  }
+}
+let p=0,last=0,seen=true,slow=0,fine=0,tries=0,drawn=-1;
+const goal=()=>cl(-track.getBoundingClientRect().top/Math.max(1,track.offsetHeight-stage.offsetHeight));
+function tick(n){
+  if(!seen||document.hidden){last=0;return}
+  requestAnimationFrame(tick);const dt=last?Math.min(.05,(n-last)/1000):.016,raw=last?n-last:16;last=n;
+  if(raw<80)slow=slow*.94+raw*.06;fine=slow<18.5?fine+1:0;
+  if(slow>25&&sharp>340&&a>1.6){sharp=Math.max(340,Math.round(sharp*.82));slow=17;fine=0}else if(fine>150&&sharp<640&&tries<4){sharp=Math.min(640,Math.round(sharp*1.25));tries++;fine=0}
+  const q=goal();p+=(q-p)*(1-Math.exp(-dt*11));if(Math.abs(q-p)<.0004)p=q;
+  a+=dt*(q>.03?3:1);time+=dt;if(!drag){spin*=Math.exp(-dt*1.8);yaw+=(spin+.32)*dt;lean*=Math.exp(-dt*1.5)}
+  if(p>.87&&drawn===p)return;draw(p);drawn=p;
+}
+function start(){last=0;requestAnimationFrame(tick)}
+size();
+if(still){draw(0);addEventListener('resize',()=>{size();draw(0)})}
+else{
+  p=goal();if(p>.1)a=3;
+  addEventListener('resize',()=>{size();drawn=-1});win.querySelector('img').addEventListener('load',()=>{size();drawn=-1});
+  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen){seen=true;start()}seen=v}).observe(stage);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen)start()});
+  addEventListener('pointermove',e=>{my=e.clientY/innerHeight-.5;if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y,t=Math.max(8,e.timeStamp-drag.t);yaw+=dx*.009;spin=cl(dx*9/t,-7,7);if(e.pointerType==='mouse')lean=cl(lean+dy*.005,-.5,.7);drag={x:e.clientX,y:e.clientY,t:e.timeStamp}}});
+  cv.addEventListener('pointerdown',e=>{if(Math.hypot(e.clientX-home.x,e.clientY-home.y)<home.s*1.3){drag={x:e.clientX,y:e.clientY,t:e.timeStamp};cv.style.cursor='grabbing'}});
+  cv.addEventListener('pointermove',e=>{if(!drag)cv.style.cursor=Math.hypot(e.clientX-home.x,e.clientY-home.y)<home.s*1.2?'grab':''});
+  ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{drag=null;cv.style.cursor=''}));
+  start();
+}
+const nav=$('nav'),bar=()=>nav.classList.toggle('on',goal()>=1||still&&scrollY>40);addEventListener('scroll',bar,{passive:true});bar();
+
+// ---- about: the wire ruby draws itself once, then turns slowly ----
+{const c=$('wire'),x=c.getContext('2d');let on=false,t=0,l=0;
+  const paint=()=>{const w=c.clientWidth,d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*d))c.width=c.height=Math.round(w*d);x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,w);wires(x,rot(t*.35,.3),w/2,w*.42,w*.42,t*.7,0,false,1)};
+  const run=n=>{if(!on||document.hidden){l=0;return}requestAnimationFrame(run);t+=l?Math.min(.05,(n-l)/1000):0;l=n;paint()};
+  if(still){t=4;paint();addEventListener('resize',paint)}else{new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(run)}on=v}).observe(c);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on)requestAnimationFrame(run)})}}
+})();
+</script>
+<script>
+{ // download help: shows what to do next, and says so when this is not a Windows PC
+  const $=i=>document.getElementById(i);
+  for(const b of document.querySelectorAll('[data-get]'))b.addEventListener('click',()=>{
+    const zip=b.dataset.get==='zip';
+    for(const e of document.querySelectorAll('.fn'))e.textContent=zip?'RubyBrowser-Windows':'RubyBrowser';
+    $('zipnote').hidden=!zip;
+    $('then').textContent='Ruby Browser is downloading. Now do this:';
+    setTimeout(()=>$('how').scrollIntoView({block:'center'}),350);
+  });
+  const ua=navigator.userAgent,on=/Android/.test(ua)?'an Android phone or tablet':/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'an iPhone or iPad':/Mac/.test(ua)?'a Mac':/CrOS/.test(ua)?'a Chromebook':/Linux/.test(ua)?'a Linux computer':'';
+  if(on){const o=document.getElementById('other');o.textContent='You seem to be on '+on+'. Ruby only runs on Windows 10 and 11, so open this page on a Windows PC to download it.';o.hidden=false}
+}
+</script>
+</body>
+</html>
