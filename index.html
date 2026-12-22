@@ -52,7 +52,7 @@ nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .ver{font-size:15px;color:var(--dim);margin-top:26px}
 .open{position:relative;padding:40px var(--side) 90px;display:flex;flex-direction:column;align-items:center;gap:26px}
-.win{width:min(1120px,100%,calc((100svh - 230px)*1.6618));flex:none;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #5a1d2d,0 40px 90px #000a}
+.win{width:min(1120px,100%,calc((100svh - 230px)*1.6565));flex:none;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #5a1d2d,0 40px 90px #000a}
 .win img{width:100%;height:auto}
 .cap{position:relative;z-index:1;text-align:center;max-width:820px}
 .cap h2{font-size:clamp(26px,2.7vw,40px);margin-bottom:8px}
@@ -73,6 +73,8 @@ section{padding:clamp(84px,11vw,168px) var(--side)}
 
 .browser{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,104px);align-items:center;padding-right:0;overflow:clip}
 .browser .shot{border-radius:10px 0 0 10px;overflow:hidden;box-shadow:0 0 0 1px #5a1d2d,0 40px 90px #0008;width:max(100%,860px)}
+#film{padding-bottom:0}#film video{display:block;width:100%;max-width:1280px;height:auto;aspect-ratio:16/9;margin:36px auto 0;border-radius:10px;background:#000;box-shadow:0 0 0 1px #5a1d2d,0 40px 90px #0008}
+#new{padding-top:0}
 dl.facts{margin-top:40px;border-top:1px solid var(--line)}
 dl.facts div{padding:20px 0;border-bottom:1px solid var(--line)}
 dl.facts dt{font:600 21px/1.25 var(--display)}
@@ -133,7 +135,7 @@ footer span:first-child{margin-right:auto}
 <body>
 <nav id="nav">
   <a class="name" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14l7 8-14 15L2 13z" fill="#c41e3a" stroke="#d9b648" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#d9b648" stroke-width="1.1"/></svg>Ruby Browser</a>
-  <a class="l" href="#browser">What it does</a><a class="l" href="#how">How to start</a><a class="l" href="#about">About</a>
+  <a class="l" href="#film">Film</a><a class="l" href="#browser">What it does</a><a class="l" href="#how">How to start</a><a class="l" href="#about">About</a>
   <a class="btn" href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser.exe" data-get>Download</a>
 </nav>
 
@@ -145,15 +147,20 @@ footer span:first-child{margin-right:auto}
       <h1>A private browser, cut like a ruby</h1>
       <p class="lead">Ruby Browser is free, blocks trackers and keeps your history on your own PC. One file for Windows 10 and 11, with nothing to install.</p>
       <div class="act"><a class="btn big" href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser.exe" data-get>Download Ruby Browser</a><a class="more" href="#how">How to start it</a></div>
-      <p class="ver">Version 3.1.0, 22 December 2026</p>
+      <p class="ver">Version 3.2.0, 23 December 2026</p>
       <p class="hint">Drag the ruby to spin it</p>
     </div>
     <div class="open" id="open">
-      <div class="win" id="win"><img src="assets/browser.jpg" width="1248" height="751" alt="Ruby Browser showing its start page: a clock, a search box and tiles for favourite sites, with tabs on a rail at the left."></div>
+      <div class="win" id="win"><img src="assets/browser.jpg" width="1360" height="821" alt="Ruby Browser showing its start page: a turning 3D ruby, a clock, a search box and tiles for favourite sites, with tabs on a rail at the left."></div>
       <div class="cap" id="cap"><h2>This is how Ruby Browser really opens</h2><p class="dim">Click to skip it, or switch it off in settings.</p></div>
     </div>
   </div>
 </div>
+
+<section id="film">
+  <div class="intro"><h2>See it move</h2><p>24 seconds, with sound.</p></div>
+  <video controls playsinline preload="none" poster="assets/ad.jpg" width="1280" height="720" aria-label="Ruby Browser film: a turning ruby and the browser window in 3D"><source src="assets/ad.mp4" type="video/mp4"></video>
+</section>
 
 <section class="browser" id="browser">
   <div class="txt">
@@ -165,7 +172,20 @@ footer span:first-child{margin-right:auto}
       <div><dt>Private windows and a tracker blocker</dt><dd>Private windows leave nothing behind on your PC. Tor tabs are there too, once you have the Tor Browser installed.</dd></div>
     </dl>
   </div>
-  <div class="shot"><img src="assets/history.jpg" width="1248" height="751" loading="lazy" alt="Ruby Browser with the history panel open, showing example pages grouped by day and a search box."></div>
+  <div class="shot"><img src="assets/history.jpg" width="1360" height="821" loading="lazy" alt="Ruby Browser with the history panel open, showing example pages grouped by day and a search box."></div>
+</section>
+
+<section class="browser" id="new">
+  <div class="txt">
+    <h2>New in 3.2</h2>
+    <dl class="facts">
+      <div><dt>Reader view</dt><dd>Press F9 and only the article is left. Ruby can also read it aloud.</dd></div>
+      <div><dt>Video that floats</dt><dd>Keep watching in a small window while you do something else.</dd></div>
+      <div><dt>Quicker tabs and links</dt><dd>New tabs open sooner, and pages on the same site start loading when you point at a link.</dd></div>
+      <div><dt>Updates by itself</dt><dd>Ruby fetches new versions, checks that they are real and asks you to restart. Your tabs come back.</dd></div>
+    </dl>
+  </div>
+  <div class="shot"><img src="assets/reader.jpg" width="1360" height="821" loading="lazy" alt="Ruby Browser in reader view, showing only the text of an example article about cutting rubies."></div>
 </section>
 
 <section id="download">
@@ -173,7 +193,7 @@ footer span:first-child{margin-right:auto}
     <div><h2>Get Ruby Browser</h2><p class="pick">Click once to download it, then double-click the file. That is all.</p>
       <ul><li>Free, with no account</li><li>Nothing to install</li><li>Windows 10 and 11</li></ul></div>
     <div class="go"><a class="btn" href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser.exe" data-get><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Ruby Browser</a>
-      <small>137 MB, version 3.1.0</small><small>Your browser stopped the download? <a href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser-Windows.zip" data-get="zip">Get it as a zip</a></small></div>
+      <small>137 MB, version 3.2.0</small><small>Your browser stopped the download? <a href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser-Windows.zip" data-get="zip">Get it as a zip</a></small></div>
   </div>
   <p class="other" id="other" hidden></p>
 
@@ -192,10 +212,10 @@ footer span:first-child{margin-right:auto}
   <div class="qa">
     <details><summary>Why does Windows show a blue box?</summary><p>Windows shows it for new programs without a paid company certificate, and Ruby does not have one yet. You can check that your file is the real one with the codes below.</p></details>
     <details><summary>My browser says the file is not commonly downloaded</summary><p>That is the same kind of warning. In Edge or Chrome, open the download list, point at the file and choose <b>Keep</b>. If it is still blocked, use the zip link under the download button.</p></details>
-    <details><summary>How do I get a new version?</summary><p>New versions appear on this page. Download the new one, then choose it under Update in Ruby. Your settings stay, and the old version is kept in case you want to go back.</p></details>
+    <details><summary>How do I get a new version?</summary><p>From version 3.2.0 on, Ruby looks for new versions by itself when it starts and every few hours, and shows a "Restart now" button when one is ready. You can switch this off in settings. If you have an older version, download Ruby once more from this page. Your settings stay.</p></details>
     <details><summary>How do I remove Ruby?</summary><p>Delete the program. Your settings are in %AppData%\RubyClient, so delete that folder too if you want everything gone.</p></details>
     <details><summary>Is there a version for Mac, Linux or phones?</summary><p>Not yet. Ruby runs on Windows 10 and 11. A Linux version is being made.</p></details>
-    <details><summary>Check that your file is real (SHA-256)</summary><p>RubyBrowser.exe</p><code>194C8BE305458F5F48F4BD3B38115B367A2A2E0BE93DF7DE54D06792173E371E</code></details>
+    <details><summary>Check that your file is real (SHA-256)</summary><p>RubyBrowser.exe</p><code>2C3543C8224AAC0DE62508CCD2389E415BD6E7C0378DA6E9BA6388673EB3D654</code></details>
   </div>
 </section>
 <section class="about" id="about">
@@ -203,7 +223,7 @@ footer span:first-child{margin-right:auto}
   <div><h2>The idea behind Ruby</h2><p>Your browser should feel like one well-made thing, look good, and respect your privacy.</p></div>
 </section>
 </main>
-<footer><span>Ruby Browser</span><span>Version 3.1.0</span></footer>
+<footer><span>Ruby Browser</span><span>Version 3.2.0</span></footer>
 
 <script>
 (()=>{
@@ -296,7 +316,7 @@ function size(){
   home=wide?{x:W*.745,y:H*.45,s:Math.min(W*.165,H*.29)}:{x:W*.5,y:H*.235,s:Math.min(W*.3,H*.135)};
   mid={x:W/2,y:H*.44,s:Math.min(W*.24,H*.22)};O=[mid.x,mid.y+mid.s*.22];
   let l=0,t=0,e=win;while(e&&e!==stage){l+=e.offsetLeft;t+=e.offsetTop;e=e.offsetParent}
-  const q=win.offsetWidth/1248;logo={x:l+24*q,y:t+24.6*q,s:9.6*q};
+  const q=win.offsetWidth/1360;logo={x:l+24*q,y:t+24*q,s:9.6*q};
   const m=24,hit=r=>{const a=r[0]>0?(W+m-O[0])/r[0]:r[0]<0?(-m-O[0])/r[0]:1e9,b=r[1]>0?(H+m-O[1])/r[1]:r[1]<0?(-m-O[1])/r[1]:1e9,k=Math.min(a,b);return[O[0]+r[0]*k,O[1]+r[1]*k]};
   const ang=p=>Math.atan2(p[1]-O[1],p[0]-O[0]),wrap=x=>(x+Math.PI*4)%(Math.PI*2),corners=[[-m,-m],[W+m,-m],[W+m,H+m],[-m,H+m]];
   shards=rays.map((r,i)=>{const a=hit(r),b=hit(rays[(i+1)%8]),a0=ang(a),span=wrap(ang(b)-a0),c4=corners.filter(c=>{const w=wrap(ang(c)-a0);return w>0&&w<span}).sort((u,v)=>wrap(ang(u)-a0)-wrap(ang(v)-a0)),p=[O,a,...c4,b];
