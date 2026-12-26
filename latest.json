@@ -1,12 +1,12 @@
 {
-  "version": "3.3.3",
-  "notes": "A colourful Ruby Home menu with a calendar, reminders and translated news from many countries, RubyAI without a key, a new title bar, and a VPN that keeps your country.",
-  "date": "2026-12-23T14:56:56.118Z",
+  "version": "3.4.0",
+  "notes": "Bring your bookmarks and passwords from other browsers, free games on Ruby Home, fast VPN countries first, and a way to report problems.",
+  "date": "2026-12-25T13:06:51.585Z",
   "files": {
     "RubyBrowser.exe": {
-      "file": "https://github.com/rubybrowser/rubybrowser.github.io/releases/download/v3.3.3/RubyBrowser.exe",
-      "sha256": "1BD6F72F48A952F3D309263D4D509959DD7A9A087DC8C84494D7AA84649C4641",
-      "signature": "MEYCIQD+MlItN0DGYwN1j4w1inJBFJqkHDADlrXmmEk1lmEtIQIhAOyX7hwy/cXddYqzWJ9KNV0Ed8U0F/Zr2iJG3U6+21OW"
+      "file": "https://github.com/rubybrowser/rubybrowser.github.io/releases/download/v3.4.0/RubyBrowser.exe",
+      "sha256": "5D466D371DE8B68B49733826E938512BDF040BADDDFB3A1F1288DADD52E59FCA",
+      "signature": "MEYCIQCjfyHUGNPxrr0qd5q0RwnrsM68aDoa32/liGZmQW+tKAIhAPBA/P07Gj3VZLbsbQSEzw1sdmEGHWi5wCVHnIdxDsQ/"
     }
   }
 }
