@@ -60,7 +60,7 @@ nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
 .cap h2{font-size:clamp(28px,2.8vw,42px);margin-bottom:8px}
 
 html:not(.move) #c{-webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000)}
-.move .track{height:380vh}
+.move .track{height:240vh}
 .move .stage{position:sticky;top:0;height:100svh}
 .move #c{height:100%;z-index:2;touch-action:pan-y}
 .move .copy{position:absolute;inset:0;min-height:0}
@@ -87,7 +87,7 @@ dl.facts div{padding:20px 0;border-bottom:1px solid var(--line)}
 dl.facts dt{font:600 25px/1.25 var(--display)}
 dl.facts dd{margin:6px 0 0;color:var(--dim);max-width:52ch}
 
-#download{padding-top:0}
+#download{padding-top:clamp(40px,5vw,72px);padding-bottom:0}.ask .qa{margin-top:26px}
 .get{background:#fff;color:var(--ink);padding:clamp(28px,4.6vw,72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 28px,100% calc(100% - 28px),calc(100% - 28px) 100%,28px 100%,0 calc(100% - 28px),0 28px)}
 .get h2{color:#a30f2a}.get .pick{font-size:20px;max-width:36ch;margin-top:16px}
 .get ul{list-style:none;padding:0;display:grid;gap:6px;margin-top:22px}.get li{padding-left:28px;position:relative}
@@ -222,7 +222,7 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
 <body>
 <nav id="nav">
   <a class="name" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14l7 8-14 15L2 13z" fill="#c41e3a" stroke="#d9b648" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#d9b648" stroke-width="1.1"/></svg>Ruby Browser</a>
-  <a class="l" href="#film">Film</a><a class="l" href="#browser">What it does</a><a class="l" href="#play">Play</a><a class="l" href="#cut">Cut a ruby</a><a class="l" href="#how">How to start</a><a class="l" href="#about">About</a>
+  <a class="l" href="#how">How to start</a><a class="l" href="#film">Film</a><a class="l" href="#browser">What it does</a><a class="l" href="#play">Play</a><a class="l" href="#cut">Cut a ruby</a><a class="l" href="#about">About</a>
   <a class="btn" href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser.exe" data-get>Download</a>
 </nav>
 
@@ -244,6 +244,29 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
     </div>
   </div>
 </div>
+
+<section id="download">
+  <button class="gem" type="button" data-i="3" aria-label="Hidden ruby" style="right:1.5%;bottom:34%"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14l7 8-14 15L2 13z" fill="#e0244a" stroke="#ffd873" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#ffd873" stroke-width="1"/></svg></button>
+  <div class="get">
+    <div><h2>Get Ruby Browser</h2><p class="pick">Click once to download it, then double-click the file. That is all.</p>
+      <ul><li>Free, with no account</li><li>Nothing to install</li><li>Windows 10 and 11</li></ul></div>
+    <div class="go"><a class="btn" href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser.exe" data-get><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Ruby Browser</a>
+      <small>137 MB, version 3.4.1</small><small>Your browser stopped the download? <a href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser-Windows.zip" data-get="zip">Get it as a zip</a></small></div>
+  </div>
+  <p class="other" id="other" hidden></p>
+
+  <div id="how" tabindex="-1">
+    <h3 class="then" id="then" aria-live="polite">After you click download</h3>
+    <ol class="steps">
+      <li><div class="pic" aria-hidden="true"><div class="folder"><svg viewBox="0 0 32 32"><path d="M9 5h14l7 8-14 15L2 13z" fill="#c41e3a" stroke="#d9b648" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#d9b648" stroke-width="1"/></svg><span><b class="fn">RubyBrowser</b><em>Downloads folder</em></span></div></div>
+        <h4>1. Double-click the file</h4><p>It is called <b class="fn">RubyBrowser</b> and it is in your Downloads folder.<span id="zipnote" hidden> Open the zip first; the program is inside.</span></p></li>
+      <li><div class="pic" aria-hidden="true"><div class="blue"><b>Windows protected your PC</b><u>More info</u><span>Run anyway</span></div></div>
+        <h4>2. If a blue box appears</h4><p>Click <b>More info</b>, then <b>Run anyway</b>. Windows only asks the first time.</p></li>
+      <li><div class="pic" aria-hidden="true"><div class="app"><svg viewBox="0 0 32 32"><path d="M9 5h14l7 8-14 15L2 13z" fill="#c41e3a" stroke="#d9b648" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#d9b648" stroke-width="1"/></svg><b>RubyBrowser</b></div><svg class="arrow" viewBox="0 0 90 30"><path d="M2 15h78M68 4l13 11-13 11" fill="none" stroke="#c0152f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="desk">Desktop</div></div>
+        <h4>3. Keep it close</h4><p>Drag the file to your desktop, so you can open Ruby from there next time.</p></li>
+    </ol>
+  </div>
+</section>
 
 <section id="film">
   <button class="gem" type="button" data-i="0" aria-label="Hidden ruby" style="right:6%;top:34px"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14l7 8-14 15L2 13z" fill="#e0244a" stroke="#ffd873" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#ffd873" stroke-width="1"/></svg></button>
@@ -309,28 +332,8 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
   </div>
 </section>
 
-<section id="download">
-  <button class="gem" type="button" data-i="3" aria-label="Hidden ruby" style="right:1.5%;bottom:34%"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14l7 8-14 15L2 13z" fill="#e0244a" stroke="#ffd873" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#ffd873" stroke-width="1"/></svg></button>
-  <div class="get">
-    <div><h2>Get Ruby Browser</h2><p class="pick">Click once to download it, then double-click the file. That is all.</p>
-      <ul><li>Free, with no account</li><li>Nothing to install</li><li>Windows 10 and 11</li></ul></div>
-    <div class="go"><a class="btn" href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser.exe" data-get><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Ruby Browser</a>
-      <small>137 MB, version 3.4.1</small><small>Your browser stopped the download? <a href="https://github.com/rubybrowser/rubybrowser.github.io/releases/latest/download/RubyBrowser-Windows.zip" data-get="zip">Get it as a zip</a></small></div>
-  </div>
-  <p class="other" id="other" hidden></p>
-
-  <div id="how" tabindex="-1">
-    <h3 class="then" id="then" aria-live="polite">After you click download</h3>
-    <ol class="steps">
-      <li><div class="pic" aria-hidden="true"><div class="folder"><svg viewBox="0 0 32 32"><path d="M9 5h14l7 8-14 15L2 13z" fill="#c41e3a" stroke="#d9b648" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#d9b648" stroke-width="1"/></svg><span><b class="fn">RubyBrowser</b><em>Downloads folder</em></span></div></div>
-        <h4>1. Double-click the file</h4><p>It is called <b class="fn">RubyBrowser</b> and it is in your Downloads folder.<span id="zipnote" hidden> Open the zip first; the program is inside.</span></p></li>
-      <li><div class="pic" aria-hidden="true"><div class="blue"><b>Windows protected your PC</b><u>More info</u><span>Run anyway</span></div></div>
-        <h4>2. If a blue box appears</h4><p>Click <b>More info</b>, then <b>Run anyway</b>. Windows only asks the first time.</p></li>
-      <li><div class="pic" aria-hidden="true"><div class="app"><svg viewBox="0 0 32 32"><path d="M9 5h14l7 8-14 15L2 13z" fill="#c41e3a" stroke="#d9b648" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 13h28M9 5l3 8 4 15 4-15 3-8" fill="none" stroke="#d9b648" stroke-width="1"/></svg><b>RubyBrowser</b></div><svg class="arrow" viewBox="0 0 90 30"><path d="M2 15h78M68 4l13 11-13 11" fill="none" stroke="#c0152f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="desk">Desktop</div></div>
-        <h4>3. Keep it close</h4><p>Drag the file to your desktop, so you can open Ruby from there next time.</p></li>
-    </ol>
-  </div>
-
+<section class="ask" id="questions">
+  <h2>Questions</h2>
   <div class="qa">
     <details><summary>Why does Windows show a blue box?</summary><p>Windows shows it for new programs without a paid company certificate, and Ruby does not have one yet. You can check that your file is the real one with the codes below.</p></details>
     <details><summary>My browser says the file is not commonly downloaded</summary><p>That is the same kind of warning. In Edge or Chrome, open the download list, point at the file and choose <b>Keep</b>. If it is still blocked, use the zip link under the download button.</p></details>
