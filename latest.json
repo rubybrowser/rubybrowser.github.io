@@ -1,12 +1,12 @@
 {
-  "version": "3.4.0",
-  "notes": "Bring your bookmarks and passwords from other browsers, free games on Ruby Home, fast VPN countries first, and a way to report problems.",
-  "date": "2026-12-25T13:06:51.585Z",
+  "version": "3.4.1",
+  "notes": "Bug fixes: websites can no longer close the whole window, sign-in pop-ups work, the VPN switches on again right after switching off, and clear on exit leaves nothing behind.",
+  "date": "2026-12-28T16:53:56.956Z",
   "files": {
     "RubyBrowser.exe": {
-      "file": "https://github.com/rubybrowser/rubybrowser.github.io/releases/download/v3.4.0/RubyBrowser.exe",
-      "sha256": "5D466D371DE8B68B49733826E938512BDF040BADDDFB3A1F1288DADD52E59FCA",
-      "signature": "MEYCIQCjfyHUGNPxrr0qd5q0RwnrsM68aDoa32/liGZmQW+tKAIhAPBA/P07Gj3VZLbsbQSEzw1sdmEGHWi5wCVHnIdxDsQ/"
+      "file": "https://github.com/rubybrowser/rubybrowser.github.io/releases/download/v3.4.1/RubyBrowser.exe",
+      "sha256": "2B5ADA2E34559074799C6F80697ABB4753AD77EE1285E0935305582718EA877F",
+      "signature": "MEYCIQCrUkLbU3QCOM0MaukDKfQL4urJNhQ3dhPoDOt5vBdvOQIhALIDla7Upayo8hCKJg8lZYj448m3MTheGe254bBUK1n3"
     }
   }
 }
